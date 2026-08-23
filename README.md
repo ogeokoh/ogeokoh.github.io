@@ -1,2 +1,2 @@
 # ogeokoh.github.io
-Portfolio Pagee
+Portfolio Page
