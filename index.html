@@ -1,318 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oge Okoh — Applied AI &amp; Systems Portfolio</title>
-<meta name="description" content="Ogechukwu (Oge) Okoh — builder of AI-powered systems. Sixteen shipped solutions across six business functions at enterprise scale.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#131A24;
-    --ink-soft:#48566A;
-    --paper:#F3F6F8;
-    --card:#FFFFFF;
-    --rule:#D6DEE6;
-    --steel:#1F3A5F;
-    --live:#0F6647;
-    --build:#8A5300;
-    --spec:#464673;
-    --maxw:1080px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation:none !important; transition:none !important;}
-  }
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:16px; line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-  a{color:var(--steel);}
-  a:focus-visible, .lnk:focus-visible{outline:2px solid var(--steel); outline-offset:3px;}
-
-  /* ---------- masthead ---------- */
-  .top{border-bottom:1px solid var(--rule); background:var(--card);}
-  .top .wrap{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:baseline; padding-top:20px; padding-bottom:20px;}
-  .who{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:19px; letter-spacing:-0.01em; margin:0;}
-  .links{margin-left:auto; display:flex; flex-wrap:wrap; gap:18px;
-    font-family:"IBM Plex Mono",monospace; font-size:13px;}
-  .links a{text-decoration:none; border-bottom:1px solid var(--rule); padding-bottom:2px;}
-  .links a:hover{border-bottom-color:var(--steel);}
-
-  /* ---------- hero ---------- */
-  .hero{padding:78px 0 54px;}
-  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:0.16em;
-    text-transform:uppercase; color:var(--ink-soft); margin:0 0 20px;}
-  .hero h1{font-family:"Space Grotesk",sans-serif; font-weight:700; letter-spacing:-0.025em;
-    font-size:clamp(31px,5.2vw,55px); line-height:1.08; margin:0 0 22px; max-width:17ch;}
-  .hero h1 em{font-style:normal; color:var(--steel);}
-  .lede{font-size:clamp(16px,1.9vw,19px); max-width:60ch; color:var(--ink-soft); margin:0 0 34px;}
-
-  .runline{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
-    padding:16px 0; display:flex; flex-wrap:wrap; gap:10px 30px;
-    font-family:"IBM Plex Mono",monospace; font-size:13.5px; color:var(--ink);}
-  .runline span b{font-weight:500; color:var(--steel);}
-  .runline span{white-space:nowrap;}
-
-  /* ---------- sections ---------- */
-  section{padding:56px 0;}
-  .shead{display:flex; align-items:baseline; gap:16px; margin:0 0 28px;
-    border-bottom:1px solid var(--rule); padding-bottom:12px;}
-  .shead h2{font-family:"Space Grotesk",sans-serif; font-size:22px; font-weight:700;
-    letter-spacing:-0.01em; margin:0;}
-  .shead .count{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-soft); margin-left:auto;}
-
-  /* ---------- case cards ---------- */
-  .cases{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(290px,1fr));}
-  .case{background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:24px;
-    display:flex; flex-direction:column;}
-  .case h3{font-family:"Space Grotesk",sans-serif; font-size:17.5px; font-weight:700;
-    margin:10px 0 12px; letter-spacing:-0.01em; line-height:1.25;}
-  .case p{margin:0 0 16px; font-size:14.6px; color:var(--ink-soft);}
-  .case .figs{margin-top:auto; display:flex; flex-wrap:wrap; gap:8px 20px; padding-top:14px;
-    border-top:1px solid var(--rule); font-family:"IBM Plex Mono",monospace; font-size:12.5px;}
-  .case .figs b{display:block; font-weight:500; font-size:17px; color:var(--steel); line-height:1.3;}
-  .case .figs span{color:var(--ink-soft);}
-
-  .chip{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11px;
-    letter-spacing:0.09em; text-transform:uppercase; padding:4px 9px; border-radius:4px;
-    border:1px solid currentColor;}
-  .c-live{color:var(--live);}
-  .c-build{color:var(--build);}
-  .c-spec{color:var(--spec);}
-
-  /* ---------- ledger ---------- */
-  .ledger-scroll{overflow-x:auto; border:1px solid var(--rule); border-radius:10px; background:var(--card);}
-  table{border-collapse:collapse; width:100%; min-width:660px;}
-  thead th{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:0.1em;
-    text-transform:uppercase; color:var(--ink-soft); text-align:left; font-weight:500;
-    padding:14px 18px; border-bottom:1px solid var(--rule); white-space:nowrap;}
-  tbody td{padding:13px 18px; border-bottom:1px solid var(--rule); font-size:14.3px; vertical-align:top;}
-  tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover{background:#F7FAFC;}
-  td.sys{font-weight:600; min-width:200px;}
-  td.stack{font-family:"IBM Plex Mono",monospace; font-size:12.4px; color:var(--ink-soft);}
-  td.scale{font-family:"IBM Plex Mono",monospace; font-size:12.4px; white-space:nowrap;}
-
-  /* ---------- stack ---------- */
-  .stack{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
-  .col h4{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:0.12em;
-    text-transform:uppercase; color:var(--ink-soft); margin:0 0 12px; font-weight:500;}
-  .col ul{list-style:none; margin:0; padding:0;}
-  .col li{padding:6px 0; border-bottom:1px solid var(--rule); font-size:14.4px;}
-
-  /* ---------- footer ---------- */
-  footer{background:var(--ink); color:#E7ECF2; padding:52px 0 40px; margin-top:20px;}
-  footer h2{font-family:"Space Grotesk",sans-serif; font-size:clamp(21px,3vw,30px);
-    margin:0 0 16px; letter-spacing:-0.02em;}
-  footer p{color:#A8B5C4; max-width:52ch; margin:0 0 26px;}
-  footer .links a{color:#E7ECF2; border-bottom-color:#3A4757;}
-  footer .links a:hover{border-bottom-color:#E7ECF2;}
-  .note{margin-top:34px; padding-top:18px; border-top:1px solid #2A3542;
-    font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:#78889B;}
-</style>
-</head>
-<body>
-
-<header class="top">
-  <div class="wrap">
-    <p class="who">Ogechukwu (Oge) Okoh</p>
-    <nav class="links">
-      <a href="#builds">Builds</a>
-      <a href="#ledger">Ledger</a>
-      <a href="#stack">Stack</a>
-      <a href="mailto:ogechukwu.okoh@gmail.com">Email</a>
-      <a href="https://linkedin.com/in/ogechukwu-okoh">LinkedIn</a>
-    </nav>
-  </div>
-</header>
-
-<div class="wrap hero">
-  <p class="eyebrow">Applied AI &amp; Systems Portfolio</p>
-  <h1>I build AI systems that survive contact with <em>real users</em>.</h1>
-  <p class="lede">
-    I sit with the people doing the manual work, find where it actually hurts, build the fix,
-    and stay until they can run it without me. Sixteen systems shipped across six business
-    functions inside a Fortune 200 enterprise, from Python detection engines to a full React
-    application handed off to enterprise IT.
-  </p>
-  <div class="runline">
-    <span><b>16</b> systems shipped</span>
-    <span><b>6</b> business functions</span>
-    <span><b>150+</b> operating companies</span>
-    <span><b>100K+</b> records reconciled</span>
-    <span><b>70K+</b> employees in scope</span>
-  </div>
-</div>
-
-<section id="builds" class="wrap">
-  <div class="shead">
-    <h2>Selected builds</h2>
-    <span class="count">03 of 16</span>
-  </div>
-  <div class="cases">
-
-    <article class="case">
-      <span class="chip c-build">Built · in dev</span>
-      <h3>Timesheet application replacing an email-and-rekey workflow</h3>
-      <p>
-        Hourly timesheets moved by email and got rekeyed by hand into the ERP: slow cycles,
-        transcription errors, and no audit trail. I designed and built the replacement, validated
-        the earning-code logic with the domain owner, added signature capture for approvals and a
-        batch-ready export, then handed enterprise IT a complete production package.
-      </p>
-      <div class="figs">
-        <div><b>5,500</b><span>lines of React</span></div>
-        <div><b>35</b><span>user stories</span></div>
-        <div><b>60+</b><span>test cases</span></div>
-        <div><b>9</b><span>prototype rounds</span></div>
-      </div>
-    </article>
-
-    <article class="case">
-      <span class="chip c-live">Deployed</span>
-      <h3>Detection engine that surfaces exceptions before anyone asks</h3>
-      <p>
-        Reconciliation breaks used to hide inside reports nobody had time to read. I wrote a Python
-        engine that scores every operating company into four alert tiers using median-based ratios,
-        suppresses load-timing false positives with a two-consecutive-period filter, and pushes a
-        digest twice a week. Reactive review became scheduled detection.
-      </p>
-      <div class="figs">
-        <div><b>150+</b><span>entities scored</span></div>
-        <div><b>4</b><span>alert tiers</span></div>
-        <div><b>2x</b><span>weekly digests</span></div>
-      </div>
-    </article>
-
-    <article class="case">
-      <span class="chip c-live">Deployed</span>
-      <h3>AI-assisted reconciliation built in 24 hours, then hardened</h3>
-      <p>
-        Built with Claude Code: an AI-assisted workflow for data comparison, exception
-        identification, and review. First working version shipped in a day, then hardened with
-        exception handling, monitoring, and controls before it went anywhere near production.
-        It removed 95% of the manual processing and absorbed a full FTE of work.
-      </p>
-      <div class="figs">
-        <div><b>95%</b><span>manual work removed</span></div>
-        <div><b>1 FTE</b><span>capacity returned</span></div>
-        <div><b>24 hrs</b><span>to first version</span></div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section id="ledger" class="wrap">
-  <div class="shead">
-    <h2>The full ledger</h2>
-    <span class="count">Every system, current status</span>
-  </div>
-  <div class="ledger-scroll">
-    <table>
-      <thead>
-        <tr><th>System</th><th>Function</th><th>Stack</th><th>Scale</th><th>Status</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="sys">Multi-system retirement reconciliation</td><td>Retirement</td><td class="stack">Python, Excel automation</td><td class="scale">100,000+ records</td><td><span class="chip c-live">Deployed</span></td></tr>
-        <tr><td class="sys">Benefits audit across 8 data sources</td><td>Benefits, Audit</td><td class="stack">Python, multi-source integration</td><td class="scale">~70,000 employees</td><td><span class="chip c-live">Deployed</span></td></tr>
-        <tr><td class="sys">Payroll detection &amp; alerting engine</td><td>Payroll</td><td class="stack">Python, Power Automate</td><td class="scale">150+ entities, 2x weekly</td><td><span class="chip c-live">Deployed</span></td></tr>
-        <tr><td class="sys">Timesheet application</td><td>Payroll</td><td class="stack">React, FastAPI, Databricks</td><td class="scale">5,500 lines, ERP feed</td><td><span class="chip c-build">Built · in dev</span></td></tr>
-        <tr><td class="sys">Compensation letter generation</td><td>Compensation</td><td class="stack">Python, docx, Power Automate</td><td class="scale">400+ letters per cycle</td><td><span class="chip c-live">Deployed</span></td></tr>
-        <tr><td class="sys">Dependent verification reconciliation</td><td>Benefits</td><td class="stack">Power Query, Power Automate</td><td class="scale">Weekly, self-maintained</td><td><span class="chip c-build">In build</span></td></tr>
-        <tr><td class="sys">Annual cost-share election cycle</td><td>Benefits</td><td class="stack">Power Automate, Office Scripts</td><td class="scale">~140 entities, 22-step flow</td><td><span class="chip c-build">In build</span></td></tr>
-        <tr><td class="sys">Governed intake form architecture</td><td>Benefits</td><td class="stack">Smartsheet conditional logic</td><td class="scale">15 blocks, 200 columns</td><td><span class="chip c-build">In build</span></td></tr>
-        <tr><td class="sys">Custom GPT HR assistant</td><td>HR Service</td><td class="stack">Custom GPT, system instructions</td><td class="scale">First AI-native internal tool</td><td><span class="chip c-spec">Prototype</span></td></tr>
-        <tr><td class="sys">AI governance policy review</td><td>Compliance</td><td class="stack">Policy redlines, model analysis</td><td class="scale">Enterprise-wide policy</td><td><span class="chip c-live">Delivered</span></td></tr>
-        <tr><td class="sys">Digital approval routing</td><td>Retirement</td><td class="stack">Adobe Sign, digital workflow</td><td class="scale">All funding approvals</td><td><span class="chip c-live">Deployed</span></td></tr>
-        <tr><td class="sys">Benefits file parsing</td><td>Benefits</td><td class="stack">Python, Power Automate</td><td class="scale">Recurring file cycles</td><td><span class="chip c-live">Deployed</span></td></tr>
-        <tr><td class="sys">Equity questionnaire &amp; analytics</td><td>Compensation</td><td class="stack">Smartsheet</td><td class="scale">Eligible population</td><td><span class="chip c-live">Deployed</span></td></tr>
-        <tr><td class="sys">Annual audit communications</td><td>Retirement</td><td class="stack">Templating, email automation</td><td class="scale">150+ entities per cycle</td><td><span class="chip c-live">Deployed</span></td></tr>
-        <tr><td class="sys">Funding workflow requirements</td><td>Retirement</td><td class="stack">Databricks migration spec</td><td class="scale">All funding cycles</td><td><span class="chip c-spec">Spec submitted</span></td></tr>
-        <tr><td class="sys">Corrections &amp; limit monitoring</td><td>Compliance</td><td class="stack">Databricks migration spec</td><td class="scale">150+ entities, ongoing</td><td><span class="chip c-spec">Spec submitted</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="stack" class="wrap">
-  <div class="shead">
-    <h2>Stack</h2>
-    <span class="count">Right-sized to the problem</span>
-  </div>
-  <div class="stack">
-    <div class="col">
-      <h4>AI &amp; LLM</h4>
-      <ul>
-        <li>Claude &amp; Claude Code</li>
-        <li>Custom GPT builds</li>
-        <li>Agent workflow design</li>
-        <li>Prompt &amp; system instructions</li>
-        <li>Comparative model evaluation</li>
-        <li>AI governance &amp; policy review</li>
-      </ul>
-    </div>
-    <div class="col">
-      <h4>Build</h4>
-      <ul>
-        <li>Python</li>
-        <li>React &amp; JavaScript</li>
-        <li>FastAPI &amp; Node.js</li>
-        <li>SQL &amp; PostgreSQL</li>
-        <li>Supabase &amp; Bolt.new</li>
-        <li>REST APIs, JSON, webhooks</li>
-      </ul>
-    </div>
-    <div class="col">
-      <h4>Automation</h4>
-      <ul>
-        <li>n8n, Make, Zapier</li>
-        <li>Power Automate &amp; Power Apps</li>
-        <li>Power Query &amp; Office Scripts</li>
-        <li>Smartsheet &amp; SharePoint</li>
-        <li>ERP &amp; HRIS integration</li>
-        <li>Databricks handoffs</li>
-      </ul>
-    </div>
-    <div class="col">
-      <h4>Delivery</h4>
-      <ul>
-        <li>Technical discovery</li>
-        <li>Requirements translation</li>
-        <li>User stories &amp; test cases</li>
-        <li>Rapid prototyping</li>
-        <li>Production handoff packages</li>
-        <li>Documentation &amp; training</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <h2>Let's talk about what you're building.</h2>
-    <p>
-      I work at the point where a business problem becomes a working system. If that is the
-      problem in front of you, I would like to hear about it.
-    </p>
-    <nav class="links">
-      <a href="mailto:ogechukwu.okoh@gmail.com">ogechukwu.okoh@gmail.com</a>
-      <a href="https://linkedin.com/in/ogechukwu-okoh">linkedin.com/in/ogechukwu-okoh</a>
-      <a href="tel:+15134852895">513.485.2895</a>
-    </nav>
-    <p class="note">
-      Systems described at the level of problem, approach, and scale. Employer-internal details,
-      data, and names are deliberately omitted.
-    </p>
-  </div>
-</footer>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oge Okoh | Automation and AI systems</title><meta name="description" content="Oge Okoh builds systems that replace manual back-office work. 17 solutions for HR, payroll, benefits and retirement teams at a Fortune 200 company.">
+<meta property="og:title" content="Oge Okoh | Automation and AI systems"><meta property="og:description" content="Oge Okoh builds systems that replace manual back-office work. 17 solutions for HR, payroll, benefits and retirement teams at a Fortune 200 company."><meta property="og:type" content="website"><meta property="og:url" content="https://ogeokoh.github.io"><meta property="og:image" content="https://ogeokoh.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet"><style>body{margin:0}:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1512);--ink:light-dark(#1a1817,#f8ece7);--mute:light-dark(#5d5552,#c4b2ab);--pink:light-dark(#ffe3dc,#3a2620);--teal:light-dark(#0d7680,#5cc0c8);--deep:light-dark(#0b5f67,#0b4449);--claret:light-dark(#990f3d,#ff9ab5);--line:light-dark(#e8dcd7,#46352f);--paper:light-dark(#fff,#241b17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(48px,6.5vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:center}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.012em}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--claret);outline-offset:3px;border-radius:4px}
+.sub{color:var(--mute);margin-top:12px;max-width:66ch}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pink);padding-block:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:24px}
+.nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:52px;font-size:15px;font-weight:600}.nav a:hover{text-decoration:underline}
+.nav .me{font-size:19px;font-weight:800;letter-spacing:-.01em}.nav nav{display:flex;gap:clamp(14px,2.4vw,30px)}
+.hero{background:var(--pink);padding-top:clamp(28px,4vw,60px)}
+.lede{font-size:clamp(17px,1.5vw,20px);margin-top:22px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:30px;font-weight:600}
+.btn{background:var(--claret);color:light-dark(#fff,#2a0713);text-decoration:none;padding:14px 22px;border-radius:8px}.btn:hover{filter:brightness(1.12)}
+.grid{display:grid;grid-template-columns:repeat(18,1fr);gap:clamp(3px,.42vw,6px)}
+.grid i{aspect-ratio:1;border-radius:22%;background:var(--teal);opacity:.3;transition:opacity .2s,transform .2s}
+.grid i[class]{opacity:1}
+i.a{background:var(--claret)!important}i.b{background:#ee7b45!important}i.c{background:var(--ink)!important}i.d{background:transparent!important;box-shadow:inset 0 0 0 3px var(--claret)}
+.grid.pick i{opacity:.14}.grid.pick i.hit{opacity:1;transform:scale(1.18)}
+figcaption{margin-top:18px;font-size:15px}.tiers{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tiers button,.filters button{font:600 14px/1 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid transparent;border-radius:8px;min-height:44px;padding:0 13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.tiers button i{width:14px;height:14px;border-radius:4px}.tiers button[aria-pressed=true]{border-color:var(--ink)}
+.facts{background:var(--deep);color:#fff;padding-block:clamp(24px,3vw,38px)}.facts ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.facts li{font-size:15px;line-height:1.35}.facts b{display:block;font-size:clamp(26px,3.1vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(26px,4.5vw,68px);align-items:center;margin-top:clamp(44px,6vw,84px)}
+.case:nth-of-type(even) .pic{order:2}
+.pic{border-radius:18px;padding:clamp(20px,4vw,52px);min-height:clamp(280px,33vw,430px);display:grid;align-items:center;font-size:15px}
+.pic.pink{background:var(--pink);color:var(--teal)}.pic.teal{background:var(--deep);color:#fff}
+.pic svg{width:100%;height:auto;display:block;font-family:inherit}.inv{fill:var(--pink)}.teal .inv{fill:var(--deep)}.paper{fill:var(--paper)}.pk{fill:var(--ink)}.cl{fill:var(--claret)}.tl{fill:var(--teal)}.gr{fill:var(--line)}.ed{stroke:var(--line);stroke-width:2}.ln{stroke:var(--line);fill:none}
+.card{background:var(--paper);color:var(--ink);border-radius:12px;padding:clamp(16px,2vw,26px);box-shadow:0 14px 30px -18px rgb(0 0 0/.45);width:100%;max-width:440px;margin-inline:auto;font-variant-numeric:tabular-nums}
+.ct{font-weight:800;font-size:18px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding-block:10px;border-top:1px solid var(--line)}.row>:last-child{text-align:right}.quiet{color:var(--mute)}.hot{color:var(--claret)}.warm{color:light-dark(#b1480f,#ffa677)}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.week label{background:var(--pink);border-radius:8px;padding:8px 2px;text-align:center;line-height:1.35}.week span{display:block;font-size:13px}.week input[type=number]{height:44px;margin-top:2px;padding:0;text-align:center;font-size:18px;background:transparent;color:inherit;appearance:textfield;-moz-appearance:textfield}.week input::-webkit-inner-spin-button{display:none}.week .bad{background:var(--claret);color:light-dark(#fff,#2a0713)}
+.err{color:var(--claret);font-weight:600;margin-top:12px;line-height:1.4}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:16px;font-size:13px;font-weight:600;line-height:1.25}.flow span{border-top:4px solid var(--teal);padding-top:8px}
+.flow{transition:opacity .2s}.flow.stop{opacity:.35}.err.ok{color:var(--teal)}.wide{max-width:520px}.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.lanes>div{background:var(--pink);border-radius:10px;padding:10px 8px;min-height:212px}.lanes p{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:8px}.lanes p b{display:block;font-size:18px;font-weight:800}.card button{font:600 14px/1.25 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:8px;cursor:pointer;min-height:44px}.lanes button{display:block;width:100%;text-align:left;padding:9px 10px;margin-top:8px;box-shadow:0 2px 6px -2px rgb(0 0 0/.35)}.lanes button b{display:block;color:var(--claret)}.lanes button:hover{outline:2px solid var(--teal)}[data-lane="2"] button b{color:var(--teal)}#board .row{align-items:center;padding-bottom:0}#b-reset{text-decoration:underline;text-underline-offset:4px;padding:0 4px}.cmp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 8px;border-top:1px solid var(--line)}.cmp :nth-child(n+2){text-align:right}.cmp.hd{border:0;font-weight:800}.cmp.bad{background:var(--claret);color:light-dark(#fff,#2a0713);border-radius:6px;font-weight:600}
+.pay{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 14px}.pay i{height:44px;border-radius:5px;background:var(--line)}.pay .on{background:var(--teal)}#early input{accent-color:var(--claret);margin:0}#early .row{padding-block:9px}.tiny{font-size:13px;color:var(--mute);margin-top:4px}
+.st{font-size:14px;font-weight:600;color:var(--teal)}.txt h3{margin-top:4px;font-size:clamp(24px,2.5vw,32px)}
+dl{margin-top:18px;display:grid;gap:3px}dt{font-size:14px;font-weight:600;color:var(--mute)}dd{margin-bottom:13px;max-width:60ch}dt.w{color:var(--claret)}dd.w{font-weight:600;margin-bottom:0}
+.figs{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.figs li{font-size:14px;color:var(--mute);line-height:1.35}.figs b{display:block;font-size:clamp(26px,2.7vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.cost{background:var(--deep);color:#fff}.cost h2+p{margin-top:16px;max-width:44ch}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;align-items:end}
+label{font-size:15px;font-weight:600;line-height:1.3}form label:last-child{grid-column:1/-1}
+input[type=number]{display:block;width:100%;margin-top:8px;height:54px;border:0;border-radius:8px;padding:0 14px;font:800 22px "Libre Franklin",system-ui,sans-serif;background:#fff;color:#1a1817}
+input[type=range]{display:block;width:100%;height:44px;accent-color:#ffb9a8;margin-top:2px}.cost :focus-visible{outline-color:#ffe3dc}
+.out{background:var(--pink);color:var(--ink);border-radius:18px;padding:clamp(22px,3.4vw,44px)}.big{font-size:clamp(46px,6.4vw,82px);line-height:1;font-weight:800;letter-spacing:-.035em;color:var(--claret);font-variant-numeric:tabular-nums;margin-block:6px}
+.bar{height:18px;border-radius:9px;background:light-dark(#f3b9ab,#6b4438);margin-block:24px 16px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:9px}.res{margin-top:8px}.fine{font-size:14px;color:var(--mute);margin-top:20px}
+.scroll{overflow-x:auto}.filters{display:flex;gap:8px;margin-top:22px;padding:3px}.filters button{background:var(--pink);flex:none}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:10px 18px 10px 0;border-bottom:2px solid var(--ink)}
+td{padding:15px 18px 15px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.42}td:first-child{width:27%}td:last-child,th:last-child{padding-right:0;width:16%}small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.tag{font-size:14px;font-weight:600;color:var(--mute)}.live{color:var(--teal)}
+.ind{background:var(--pink)}.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:34px}.cols li{border-top:3px solid var(--ink);padding-top:16px}.cols p{margin-top:10px;font-size:16px}.cols small{margin-top:12px;font-weight:600}.cols h3{font-size:21px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:36px}.steps li{border-top:10px solid var(--teal);padding-top:14px}.steps h3{font-size:20px}.steps p{font-size:16px;margin-top:6px;color:var(--mute)}
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,60px);margin-top:46px}.bg b{display:block}
+footer{background:var(--claret);color:light-dark(#fff,#2a0713)}footer li{font-size:clamp(17px,1.7vw,21px);font-weight:600}footer a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+@media(max-width:860px){.two,.case{grid-template-columns:minmax(0,1fr)}.case:nth-of-type(even) .pic{order:0}.pic{min-height:0}.cols{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr;gap:0}.steps li{border-top:0;border-left:8px solid var(--teal);padding:0 0 18px 18px}.bg{grid-template-columns:1fr}.facts ul{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){html{scroll-padding-top:100px}.nav .me{min-height:44px;width:100%;padding-top:6px}.nav nav{width:100%;justify-content:space-between}.nav nav a{min-height:44px;font-size:14px}.cols{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}form label:nth-child(3){grid-column:1/-1}
+.stack thead{display:none}.stack tr:not([hidden]){display:grid;padding-block:16px;border-bottom:1px solid var(--line)}.stack td,.stack td:first-child,.stack td:last-child{display:block;width:auto;border:0;padding:4px 0}.stack td:nth-child(n+2)::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--mute)}.stack td:first-child{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body><header class="band nav"><a class="me" href="#top">Oge Okoh</a><nav><a href="#work">Work</a><a href="#cost">Cost calculator</a><a href="#all">All 18</a><a href="#contact">Contact</a></nav></header>
+<main id="top">
+<section class="band hero"><div class="wrap two">
+<div><h1>I replace manual back-office work with systems your team can run</h1>
+<p class="lede">17 solutions for HR, payroll, benefits and retirement teams inside a Fortune 200 company. Nine run in production, and an 18th, an in-house CRM, is in build. The work starts with a person stuck doing something by hand.</p>
+<p class="cta"><a class="btn" href="#work">Look at the work</a><a href="#cost">See what manual work costs</a></p></div>
+<figure><div class="grid" id="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<figcaption><p><b>180 companies checked. 12 need a look.</b> This is how the payroll engine sorts its results. Sample data.</p><div class="tiers"><button type="button" data-t="a" aria-pressed="false"><i class="a"></i>New break <b>3</b></button><button type="button" data-t="b" aria-pressed="false"><i class="b"></i>Early warning <b>4</b></button><button type="button" data-t="c" aria-pressed="false"><i class="c"></i>Ongoing gap <b>3</b></button><button type="button" data-t="d" aria-pressed="false"><i class="d"></i>One-off flag <b>2</b></button></div></figcaption></figure>
+</div></section>
+<section class="band facts"><ul class="wrap"><li><b>180+</b>operating companies</li><li><b>90,000+</b>employees in scope</li><li><b>100,000+</b>records reconciled</li><li><b>13+ years</b>in operations and data</li></ul></section>
+<section class="band" id="work"><div class="wrap"><h2>Seven builds and what each one is worth</h2><p class="sub">Pictures are illustrations with sample data. Employer names, screens and records are left out on purpose.</p><article class="case"><div class="pic pink"><div class="card"><p class="ct">Tuesday digest</p>
+<p class="row"><span>Company 018</span><b class="hot">New break</b></p>
+<p class="row"><span>Company 044</span><b class="warm">Early warning</b></p>
+<p class="row"><span>Company 076</span><b>Ongoing gap</b></p>
+<p class="row quiet"><span>168 companies</span><span>Clear, no action</span></p></div></div><div class="txt"><p class="st">Deployed</p><h3>Payroll reconciliation engine</h3>
+<dl><dt>The problem</dt><dd>Payroll breaks were buried in reports covering 180+ companies. Somebody had to read all of them to find the few that mattered.</dd><dt>What I built</dt><dd>A Python engine that scores every company, sorts problems into four levels, waits two cycles before it flags one so late data does not set off false alarms, and sends a digest twice a week. Built with Claude Code.</dd><dt class="w">What it's worth</dt><dd class="w">Problems show up on a schedule, ranked by urgency, and the team spends its time on the exceptions.</dd></dl><ul class="figs"><li><b>95%</b>less manual processing</li><li><b>24 hrs</b>to a first working version</li></ul></div></article><article class="case"><div class="pic teal"><div class="card" id="sheet"><p class="ct">Try it: change the hours</p><div class="week"><label for="d-0" class=""><span>Mon</span><input id="d-0" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8.0"></label><label for="d-1" class="bad"><span>Tue</span><input id="d-1" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="9.5"></label><label for="d-2" class=""><span>Wed</span><input id="d-2" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8.0"></label><label for="d-3" class=""><span>Thu</span><input id="d-3" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8.0"></label><label for="d-4" class=""><span>Fri</span><input id="d-4" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8.0"></label></div>
+<p class="err" id="d-msg" aria-live="polite">Tuesday is over the 8-hour daily cap. Fix it before you submit.</p>
+<p class="flow stop" id="d-flow"><span>Employee signs</span><span>Manager approves</span><span>Payroll exports</span></p></div></div><div class="txt"><p class="st">Built, not yet live</p><h3>Payroll timesheet application</h3>
+<dl><dt>The problem</dt><dd>About 120 hourly employees emailed their timesheets and payroll retyped them into the ERP. It was slow, it invited errors, and there was no audit trail.</dd><dt>What I built</dt><dd>A full web app in React, FastAPI and Databricks. Employees submit, managers sign, payroll exports a file the ERP accepts. Pay rules are checked before anyone can submit.</dd><dt class="w">What it's worth</dt><dd class="w">Built to take roughly one full-time workload off the payroll team, stop bad hours before they reach a paycheck, and leave a signed record of every approval.</dd></dl><ul class="figs"><li><b>35</b>user stories</li><li><b>60+</b>test cases</li><li><b>9</b>prototype rounds</li></ul></div></article><article class="case"><div class="pic pink"><div class="card wide" id="board"><p class="ct">Try it: tap a bid to move it forward</p><div class="lanes"><div data-lane="0"><p>Estimating <b>$2.4M</b></p><button type="button" data-v="1.8" data-home="0">Bridge repair<b>$1.8M</b></button><button type="button" data-v="0.6" data-home="0">School wiring<b>$0.6M</b></button></div><div data-lane="1"><p>Submitted <b>$2.4M</b></p><button type="button" data-v="2.4" data-home="1">Water main<b>$2.4M</b></button></div><div data-lane="2"><p>Awarded <b>$1.1M</b></p><button type="button" data-v="1.1" data-home="2">Depot upgrade<b>$1.1M</b></button></div></div>
+<p class="row"><span id="b-msg" aria-live="polite">$1.1M awarded of $5.9M in play</span><button type="button" id="b-reset">Start over</button></p></div></div><div class="txt"><p class="st">In build</p><h3>In-house CRM</h3>
+<dl><dt>The problem</dt><dd>About 40 operating units track bids and contracts in licensed CRM software, and the licensing had become too expensive.</dd><dt>My part</dt><dd>I own the interface and the user research. I sit with the heaviest daily users and turn how they work into screens and requirements. React, Databricks Apps and Lakebase, with AI-assisted development.</dd><dt class="w">What it's worth</dt><dd class="w">Meant to swap a recurring license bill for a system the company owns, shaped by the people who use it every day.</dd></dl><ul class="figs"><li><b>About 40</b>operating units</li></ul></div></article><article class="case"><div class="pic teal"><svg viewBox="0 0 480 290" role="img" aria-label="Eight data sources feeding one list of exceptions"><g fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"><path d="M118 22 C 215 22, 215 145, 292 145"/><path d="M118 57 C 215 57, 215 145, 292 145"/><path d="M118 92 C 215 92, 215 145, 292 145"/><path d="M118 127 C 215 127, 215 145, 292 145"/><path d="M118 162 C 215 162, 215 145, 292 145"/><path d="M118 197 C 215 197, 215 145, 292 145"/><path d="M118 232 C 215 232, 215 145, 292 145"/><path d="M118 267 C 215 267, 215 145, 292 145"/></g><rect x="8" y="9" width="110" height="26" rx="5" fill="currentColor"/><text x="63" y="27.5" text-anchor="middle" font-size="16" font-weight="600" class="inv">Source 1</text><rect x="8" y="44" width="110" height="26" rx="5" fill="currentColor"/><text x="63" y="62.5" text-anchor="middle" font-size="16" font-weight="600" class="inv">Source 2</text><rect x="8" y="79" width="110" height="26" rx="5" fill="currentColor"/><text x="63" y="97.5" text-anchor="middle" font-size="16" font-weight="600" class="inv">Source 3</text><rect x="8" y="114" width="110" height="26" rx="5" fill="currentColor"/><text x="63" y="132.5" text-anchor="middle" font-size="16" font-weight="600" class="inv">Source 4</text><rect x="8" y="149" width="110" height="26" rx="5" fill="currentColor"/><text x="63" y="167.5" text-anchor="middle" font-size="16" font-weight="600" class="inv">Source 5</text><rect x="8" y="184" width="110" height="26" rx="5" fill="currentColor"/><text x="63" y="202.5" text-anchor="middle" font-size="16" font-weight="600" class="inv">Source 6</text><rect x="8" y="219" width="110" height="26" rx="5" fill="currentColor"/><text x="63" y="237.5" text-anchor="middle" font-size="16" font-weight="600" class="inv">Source 7</text><rect x="8" y="254" width="110" height="26" rx="5" fill="currentColor"/><text x="63" y="272.5" text-anchor="middle" font-size="16" font-weight="600" class="inv">Source 8</text><rect x="292" y="62" width="180" height="166" rx="10" class="paper"/><text x="310" y="95" font-size="19" font-weight="800" class="pk">Exceptions</text><rect x="310" y="116" width="144" height="10" rx="5" class="cl"/><rect x="310" y="140" width="112" height="10" rx="5" class="cl"/><rect x="310" y="164" width="130" height="10" rx="5" class="cl"/><rect x="310" y="188" width="78" height="10" rx="5" class="cl"/></svg></div><div class="txt"><p class="st">Deployed</p><h3>Benefits audit across eight sources</h3>
+<dl><dt>The problem</dt><dd>Benefits records for 90,000+ employees sit in eight separate sources. Checking one against another by hand was slow and easy to get wrong.</dd><dt>What I built</dt><dd>Python automation that cross-checks all eight sources and flags the records that do not agree.</dd><dt class="w">What it's worth</dt><dd class="w">The whole employee population gets checked, and the audit team starts from a list of exceptions instead of a pile of files.</dd></dl><ul class="figs"><li><b>90,000+</b>employees in scope</li><li><b>8</b>sources matched</li></ul></div></article><article class="case"><div class="pic pink"><div class="card"><p class="cmp hd"><span>Record</span><span>Payroll</span><span>Plan</span></p><p class="cmp "><span>10241</span><span>$212.50</span><span>$212.50</span></p><p class="cmp "><span>10242</span><span>$180.00</span><span>$180.00</span></p><p class="cmp bad"><span>10243</span><span>$340.75</span><span>$304.75</span></p><p class="cmp "><span>10244</span><span>$95.00</span><span>$95.00</span></p><p class="err">1 of 4 does not match: two digits swapped, $36.00 apart.</p></div></div><div class="txt"><p class="st">Deployed</p><h3>401(k) reconciliation</h3>
+<dl><dt>The problem</dt><dd>Retirement records come from several systems. At this volume, comparing them by hand is slow and easy to get wrong.</dd><dt>What I built</dt><dd>Automated matching across systems that surfaces every discrepancy for a person to resolve.</dd><dt class="w">What it's worth</dt><dd class="w">A shorter reconciliation cycle, cleaner records, and a team that is ready when the auditor calls.</dd></dl><ul class="figs"><li><b>100,000+</b>records reconciled</li></ul></div></article><article class="case"><div class="pic teal"><svg viewBox="0 0 480 290" role="img" aria-label="One spreadsheet turning into a stack of finished letters"><rect x="14" y="78" width="150" height="134" rx="8" class="paper"/><rect x="14" y="78" width="150" height="30" rx="8" class="tl"/><rect x="14" y="98" width="150" height="10" class="tl"/><g class="ln" stroke-width="2"><path d="M14 134H164M14 160H164M14 186H164M64 108V212M114 108V212"/></g><path d="M184 145H232M218 131l15 14-15 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="330" y="10" width="132" height="176" rx="6" class="paper ed"/><rect x="313" y="23" width="132" height="176" rx="6" class="paper ed"/><rect x="296" y="36" width="132" height="176" rx="6" class="paper ed"/><rect x="279" y="49" width="132" height="176" rx="6" class="paper ed"/><rect x="262" y="62" width="132" height="176" rx="6" class="paper ed"/><g class="ln2"><rect x="280" y="86" width="60" height="10" rx="5" class="cl"/><rect x="280" y="114" width="96" height="7" rx="3.5" class="gr"/><rect x="280" y="130" width="88" height="7" rx="3.5" class="gr"/><rect x="280" y="146" width="96" height="7" rx="3.5" class="gr"/><rect x="280" y="162" width="70" height="7" rx="3.5" class="gr"/><rect x="280" y="190" width="92" height="7" rx="3.5" class="gr"/><rect x="280" y="206" width="56" height="7" rx="3.5" class="gr"/></g></svg></div><div class="txt"><p class="st">Deployed</p><h3>Compensation letters</h3>
+<dl><dt>The problem</dt><dd>Annual pay letters came out of an aging database that took many manual steps and database skills to run.</dd><dt>What I built</dt><dd>A flow that reads a spreadsheet, picks the right letter template, fills it in, and files the finished PDF by reviewer.</dd><dt class="w">What it's worth</dt><dd class="w">Any analyst can run the whole cycle with one click, and nobody retypes a salary into a letter.</dd></dl><ul class="figs"><li><b>400+</b>personalized letters per cycle</li><li><b>1</b>click to run it</li></ul></div></article><article class="case"><div class="pic pink"><div class="card" id="early"><p class="ct">Try it: move through the pay period</p><div class="pay" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+<label for="p-d">Workday <output id="p-n">7</output> of 10<input id="p-d" type="range" min="1" max="10" step="1" value="7"></label>
+<p class="row"><span>Earned so far</span><b id="p-e">$1,680 of $2,400</b></p>
+<p class="row"><span>Without early access</span><span id="p-w">Wait 3 more workdays</span></p>
+<p class="row"><span>With early access</span><b class="hot" id="p-y">Draw part of $1,680 today</b></p>
+<p class="tiny">Sample pay, before taxes.</p></div></div><div class="txt"><p class="st">New build</p><h3>Early pay app</h3>
+<dl><dt>The problem</dt><dd>A car repair does not wait for payday. Employees who are short either borrow at a high cost or ask payroll for a favor.</dd><dt>What I built</dt><dd>An app that gives employees early access to part of their salary, made for a business that wants to offer it to employers.</dd><dt class="w">What it's worth</dt><dd class="w">Aimed at giving employers a benefit people use in the week they need it, and keeping one-off advance requests off payroll&#x27;s desk.</dd></dl></div></article></div></section>
+<section class="band ind" id="control"><div class="wrap"><h2>How I keep people in control</h2><p class="sub">Automation only sticks when the team trusts it. These are choices from the builds above.</p><ul class="cols"><li><h3>It waits before it alarms</h3><p>The payroll engine needs to see a problem in two cycles before it flags one. Late data stops looking like a real break.</p></li><li><h3>It says why in plain words</h3><p>The timesheet app blocks an entry that breaks a pay rule and tells the employee what to fix. Bad hours never reach payroll.</p></li><li><h3>A person makes the call</h3><p>Managers sign every timesheet, nobody can approve their own, and mismatched records go to a person to resolve.</p></li><li><h3>Done is agreed up front</h3><p>The timesheet app went to production engineers with 35 user stories and 60+ test cases, so everyone knew what finished meant.</p></li></ul></div></section>
+<section class="band cost" id="cost"><div class="wrap two"><div><h2>What is manual work costing you?</h2><p>Pick one task your team repeats every week. These are example numbers, so change them to yours.</p>
+<form id="calc"><label for="c-p">People who do it<input id="c-p" type="number" inputmode="decimal" min="0" step="1" value="3"></label>
+<label for="c-h">Hours each, per week<input id="c-h" type="number" inputmode="decimal" min="0" step="0.5" value="6"></label>
+<label for="c-r">Hourly cost with benefits ($)<input id="c-r" type="number" inputmode="decimal" min="0" step="1" value="45"></label>
+<label for="c-a">Share a system could take over: <output id="o-a">50%</output><input id="c-a" type="range" min="10" max="95" step="5" value="50"></label></form></div>
+<div class="out" aria-live="polite"><p>This task costs you</p><p class="big" id="o-cost">$42,120</p><p>a year today</p><div class="bar"><i id="o-bar" style="width:50%"></i></div>
+<p class="res"><b id="o-save">$21,060</b> and <b id="o-hrs">468 hours</b> a year come back at that share.</p><p class="res">If the fix costs less than that, it pays for itself inside a year.</p><p class="fine">People × hours × hourly cost × 52 weeks. An estimate to start a conversation, not a quote.</p></div></div></section>
+<section class="band" id="all"><div class="wrap"><h2>17 solutions, and an 18th in build</h2><div class="filters scroll" role="group" aria-label="Filter by team"><button type="button" data-f="" aria-pressed="true">All 18</button><button type="button" data-f="Payroll" aria-pressed="false">Payroll 2</button><button type="button" data-f="Benefits" aria-pressed="false">Benefits 5</button><button type="button" data-f="Retirement" aria-pressed="false">Retirement 5</button><button type="button" data-f="Compensation" aria-pressed="false">Compensation 2</button><button type="button" data-f="AI and documents" aria-pressed="false">AI and documents 3</button><button type="button" data-f="Sales operations" aria-pressed="false">Sales operations 1</button></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>System</th><th>Work it removes</th><th>What you get</th><th>Status</th></tr></thead><tbody><tr data-g="Payroll"><td data-l="System"><b>Payroll reconciliation engine</b><small>Python, Power Automate</small></td><td data-l="Work it removes">Reading reports for 180+ companies to find breaks</td><td data-l="What you get">Problems flagged twice a week, ranked by urgency</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr><tr data-g="Payroll"><td data-l="System"><b>Timesheet application</b><small>React, FastAPI, Databricks</small></td><td data-l="Work it removes">Retyping emailed timesheets for about 120 people</td><td data-l="What you get">Clean hours, signed approvals, a full audit trail</td><td data-l="Status"><span class="tag ">Built, not yet live</span></td></tr><tr data-g="Benefits"><td data-l="System"><b>Benefits audit</b><small>Python, Excel</small></td><td data-l="Work it removes">Cross-checking 8 sources by hand</td><td data-l="What you get">90,000+ employees in scope for every audit</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr><tr data-g="Benefits"><td data-l="System"><b>Benefits file parsing</b><small>Python, Power Automate</small></td><td data-l="Work it removes">Hours of copy and paste on recurring files</td><td data-l="What you get">Fewer handling errors and hours back each cycle</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr><tr data-g="Benefits"><td data-l="System"><b>Dependent verification matching</b><small>Power Query, Power Automate</small></td><td data-l="Work it removes">A weekly download, clean, match and split routine</td><td data-l="What you get">A repeatable run the owner maintains without a developer</td><td data-l="Status"><span class="tag ">In build</span></td></tr><tr data-g="Benefits"><td data-l="System"><b>Annual cost-share elections</b><small>Power Automate, Office Scripts</small></td><td data-l="Work it removes">Chasing about 140 companies for a yearly decision</td><td data-l="What you get">One tracker with approvals and a change log, no new licenses</td><td data-l="Status"><span class="tag ">In build</span></td></tr><tr data-g="Benefits"><td data-l="System"><b>Benefits guide requests</b><small>Smartsheet</small></td><td data-l="Work it removes">Free-text email requests</td><td data-l="What you get">One governed form that handles up to 15 locations</td><td data-l="Status"><span class="tag ">In build</span></td></tr><tr data-g="Retirement"><td data-l="System"><b>401(k) reconciliation</b><small>Python, Office Scripts</small></td><td data-l="Work it removes">Comparing 100,000+ records across systems</td><td data-l="What you get">Discrepancies found at a volume people cannot review</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr><tr data-g="Retirement"><td data-l="System"><b>Funding approval routing</b><small>Adobe Sign</small></td><td data-l="Work it removes">Print, sign, scan, chase</td><td data-l="What you get">Faster approvals with a digital trail for audit</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr><tr data-g="Retirement"><td data-l="System"><b>Annual audit communications</b><small>Excel, Word templates</small></td><td data-l="Work it removes">One-off emails to 180+ companies</td><td data-l="What you get">The same clear message to every company, every cycle</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr><tr data-g="Retirement"><td data-l="System"><b>Funding workflow requirements</b><small>Databricks specification</small></td><td data-l="Work it removes">Manual exception checks and wire packets</td><td data-l="What you get">A build-ready specification for the data team</td><td data-l="Status"><span class="tag ">Specification delivered</span></td></tr><tr data-g="Retirement"><td data-l="System"><b>Corrections and limit monitoring</b><small>Databricks specification</small></td><td data-l="Work it removes">Finding contribution errors after the fact</td><td data-l="What you get">A design that catches limit problems early</td><td data-l="Status"><span class="tag ">Specification delivered</span></td></tr><tr data-g="Compensation"><td data-l="System"><b>Compensation letters</b><small>Power Automate, Python, Word</small></td><td data-l="Work it removes">Building 400+ letters step by step</td><td data-l="What you get">One-click letter runs any analyst can start</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr><tr data-g="Compensation"><td data-l="System"><b>Equity questionnaire and analytics</b><small>Smartsheet</small></td><td data-l="Work it removes">Collecting responses in scattered files</td><td data-l="What you get">Answers and analysis in one place for decisions</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr><tr data-g="AI and documents"><td data-l="System"><b>HR assistant</b><small>Custom GPT</small></td><td data-l="Work it removes">Answering the same HR questions by hand</td><td data-l="What you get">The first AI-native tool proposed for the HR team</td><td data-l="Status"><span class="tag ">Prototype</span></td></tr><tr data-g="AI and documents"><td data-l="System"><b>HR AI policy review</b><small>Policy redlines, model comparison</small></td><td data-l="Work it removes">Rolling out AI without clear ground rules</td><td data-l="What you get">Recommendations on bias audits, notice and global scope</td><td data-l="Status"><span class="tag ">Delivered</span></td></tr><tr data-g="Sales operations"><td data-l="System"><b>In-house CRM</b><small>React, Databricks Apps, Lakebase</small></td><td data-l="Work it removes">Paying for licensed CRM software to track bids and contracts</td><td data-l="What you get">One system the company owns, for about 40 operating units</td><td data-l="Status"><span class="tag ">In build</span></td></tr><tr data-g="AI and documents"><td data-l="System"><b>Branded document generation</b><small>Node.js, Word</small></td><td data-l="Work it removes">Formatting every program document by hand</td><td data-l="What you get">On-brand documents produced the same way each time</td><td data-l="Status"><span class="tag live">Deployed</span></td></tr></tbody></table></div></div></section>
+<section class="band ind"><div class="wrap"><h2>Independent builds</h2><p class="sub">Working builds made outside my day job. These are not enterprise deployments.</p><ul class="cols"><li><h3>AI phone receptionist</h3><p>For service businesses that lose jobs to missed calls. It answers, qualifies the caller, and passes the details on.</p><small>Vapi, Twilio, n8n</small></li><li><h3>Lead follow-up engine</h3><p>For owners who get back to leads too late. It texts right away, qualifies, alerts the owner, books, and sends reminders before the appointment.</p><small>GoHighLevel</small></li><li><h3>Outbound sales engine</h3><p>For teams running outreach from spreadsheets. It loads leads, runs the sequence, sorts replies, and logs everything to a CRM.</p><small>n8n, Instantly, Google Sheets</small></li><li><h3>AI operations team</h3><p>Six AI agents working on a schedule from one shared database. They research, draft and report. A person approves anything that goes out.</p><small>Claude</small></li></ul></div></section>
+<section class="band"><div class="wrap"><h2>If the owner can't maintain it, it isn't done</h2><ol class="steps"><li><h3>Discover</h3><p>Sit with the person doing the work and watch the real process.</p></li><li><h3>Diagnose</h3><p>Put hours, errors and risk against each step.</p></li><li><h3>Design</h3><p>Agree on scope, logic and owners before building.</p></li><li><h3>Build</h3><p>Use tools you already license. Write code where scale demands it.</p></li><li><h3>Deliver</h3><p>Train the owner and hand over documentation.</p></li></ol>
+<div class="bg"><p><b>Tools</b> Python, SQL, React, JavaScript, FastAPI, Databricks, PostgreSQL, Power Automate, Power BI, n8n, Make, Smartsheet, Claude Code, custom GPTs</p><p><b>Background</b> Mechanical engineering degree, University of Cincinnati. Quality, data and systems work at Procter &amp; Gamble, Zimmer Biomet, Medtronic and General Dynamics before HR and payroll automation. AWS Certified Cloud Practitioner.</p><p><b>Learning now</b> Software engineering program (full-stack), TripleTen. Enrolled part-time.</p></div></div></section>
+</main>
+<footer class="band" id="contact"><div class="wrap two"><h2>Tell me the task your team dreads</h2><ul><li><a href="mailto:ogechukwu.okoh@gmail.com">ogechukwu.okoh@gmail.com</a></li><li><a href="https://linkedin.com/in/ogechukwu-okoh">linkedin.com/in/ogechukwu-okoh</a></li><li><a href="tel:+15134852895">513-485-2895</a></li><li>Houston, Texas</li></ul></div></footer>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const grid=$('#grid'),tb=$$('.tiers button');
+tb.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';tb.forEach(x=>x.setAttribute('aria-pressed',on&&x===b));grid.classList.toggle('pick',on);[...grid.children].forEach(c=>c.classList.toggle('hit',on&&c.classList.contains(b.dataset.t)))});
+const fb=$$('.filters button');
+fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#tbl tbody tr').forEach(r=>r.hidden=!!b.dataset.f&&r.dataset.g!==b.dataset.f)});
+const n=id=>Math.max(0,parseFloat($(id).value)||0),usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const calc=()=>{const hrs=n('#c-p')*n('#c-h')*52,share=n('#c-a')/100,cost=hrs*n('#c-r');$('#o-a').textContent=Math.round(share*100)+'%';$('#o-cost').textContent=usd(cost);$('#o-save').textContent=usd(cost*share);$('#o-hrs').textContent=Math.round(hrs*share).toLocaleString('en-US')+' hours';$('#o-bar').style.width=share*100+'%'};
+$('#calc').oninput=calc;$('#calc').onsubmit=e=>e.preventDefault();
+const names=['Monday','Tuesday','Wednesday','Thursday','Friday'],week=()=>{let bad=[],sum=0;names.forEach((d,i)=>{const h=n('#d-'+i),b=h>8;sum+=h;$('#d-'+i).parentElement.classList.toggle('bad',b);if(b)bad.push(d)});const m=$('#d-msg');m.classList.toggle('ok',!bad.length);$('#d-flow').classList.toggle('stop',!!bad.length);m.textContent=bad.length?bad.join(' and ')+(bad.length>1?' are':' is')+' over the 8-hour daily cap. Fix '+(bad.length>1?'them':'it')+' before you submit.':sum.toFixed(1)+' hours, no rule broken. Ready to sign.'};
+$('#sheet').oninput=week;
+const lanes=$$('[data-lane]'),bids=$$('.lanes button'),worth=l=>[...l.querySelectorAll('button')].reduce((t,b)=>t+ +b.dataset.v,0),
+tally=()=>{lanes.forEach(l=>l.querySelector('p b').textContent='$'+worth(l).toFixed(1)+'M');$('#b-msg').textContent='$'+worth(lanes[2]).toFixed(1)+'M awarded of $'+lanes.reduce((t,l)=>t+worth(l),0).toFixed(1)+'M in play'};
+bids.forEach(b=>b.onclick=()=>{const i=+b.parentElement.dataset.lane;if(i<2){lanes[i+1].append(b);b.focus();tally()}});
+$('#b-reset').onclick=()=>{bids.forEach(b=>lanes[b.dataset.home].append(b));tally()};
+const cells=$$('.pay i'),pay=()=>{const d=n('#p-d'),got=usd(d*240),left=10-d;cells.forEach((c,i)=>c.classList.toggle('on',i<d));$('#p-n').textContent=d;$('#p-e').textContent=got+' of $2,400';$('#p-w').textContent=left?'Wait '+left+' more workday'+(left>1?'s':''):'Payday';$('#p-y').textContent=left?'Draw part of '+got+' today':'Payday'};
+$('#early').oninput=pay;
+const F=$$('input'),hot=window.claude?.hot,start=d=>{for(const f of F)if(d?.[f.id]!=null)f.value=d[f.id];calc();week();pay()};
+hot?.snapshot?.(()=>Object.fromEntries(F.map(f=>[f.id,f.value])));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
